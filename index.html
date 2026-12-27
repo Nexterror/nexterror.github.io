@@ -1,64 +1,37 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Primeiro Site</title>
-
-    <style>
-        body {
-            background: linear-gradient(135deg, #141e30, #243b55);
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        .container {
-            max-width: 500px;
-            margin: auto;
-            padding: 35px;
-            background: #ffffff15;
-            border-radius: 20px;
-        }
-
-        button {
-            background: #00d4ff;
-            color: #141e30;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #00a8cc;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Acesso | Nexo</title>
+  <link rel="stylesheet" href="/src/styles/global.css" />
 </head>
-
-<body>
-
-    <div class="container">
-        <h1>🚀 Meu primeiro site!</h1>
-
-        <p>Se você está vendo esta página, está tudo funcionando!</p>
-
-        <button onclick="mensagem()">
-            Clique aqui
-        </button>
-
-        <p id="resultado"></p>
-    </div>
-
-    <script>
-        function mensagem() {
-            document.getElementById("resultado").innerText =
-                "Parabéns! Seu JavaScript está funcionando! 🎉";
-        }
-    </script>
-
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">N</div>
+      <span class="eyebrow">PLATAFORMA DE CLIENTES</span>
+      <h1>Seu trabalho.<br><span>Seu espaço.</span></h1>
+      <p>Um ambiente exclusivo, seguro e organizado para cada cliente.</p>
+      <div class="brand-foot">NEXO <span>•</span> WORKSPACE</div>
+    </section>
+    <section class="auth-card">
+      <div class="mobile-brand"><div class="brand-mark">N</div><b>NEXO</b></div>
+      <span class="eyebrow">BEM-VINDO DE VOLTA</span>
+      <h2>Acesse sua conta</h2>
+      <p class="muted">Entre com as credenciais fornecidas pelo administrador.</p>
+      <form id="login-form" class="form-stack">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required />
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required />
+        <button class="btn btn-primary btn-full" type="submit">Entrar na plataforma <span>→</span></button>
+        <p id="login-message" class="form-message" role="status"></p>
+      </form>
+      <div class="auth-note"><span class="status-dot"></span> Acesso protegido por autenticação segura</div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/login/login.js"></script>
 </body>
 </html>
