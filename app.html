@@ -1,37 +1,35 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meu espaço | Nexo</title><link rel="stylesheet" href="/src/styles/app.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXO — Minha área</title>
+  <link rel="stylesheet" href="./src/styles/global.css">
 </head>
 <body>
-  <div class="app-layout">
-    <aside class="sidebar">
-      <a class="logo" href="/app.html"><span class="brand-mark">N</span><b>NEXO</b></a>
-      <div class="side-label">ESPAÇO DE TRABALHO</div>
-      <a class="nav-item active" href="/app.html">▦ <span>Visão geral</span></a>
-      <a class="nav-item" href="#files">▤ <span>Meus arquivos</span></a>
-      <div class="sidebar-bottom"><div class="avatar" id="avatar">C</div><div><b id="side-name">Cliente</b><small>Conta pessoal</small></div></div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar"><div><span class="eyebrow">ÁREA DO CLIENTE</span><h1>Meu espaço</h1></div><button id="logout" class="btn btn-quiet">Sair ↗</button></header>
-      <section class="welcome-panel">
-        <div><span class="eyebrow">SEU AMBIENTE EXCLUSIVO</span><h2>Olá, <span id="welcome-name">cliente</span> 👋</h2><p>Este é o seu espaço privado. Seus arquivos e informações ficam isolados dos demais clientes.</p></div>
-        <div class="welcome-orb">N</div>
-      </section>
-      <section class="stats-grid">
-        <article class="stat-card"><span class="stat-icon">◷</span><small>Seu acesso até</small><strong id="access-date">—</strong><span class="muted" id="access-status">Carregando...</span></article>
-        <article class="stat-card"><span class="stat-icon">▤</span><small>Arquivos pessoais</small><strong id="file-count">0</strong><span class="muted">Armazenados com privacidade</span></article>
-      </section>
-      <section class="content-card" id="files">
-        <div class="section-heading"><div><span class="eyebrow">SEU ARQUIVO PESSOAL</span><h2>Meus documentos</h2><p class="muted">Somente você pode visualizar os arquivos desta pasta.</p></div>
-          <label class="btn btn-primary upload-btn" for="file-input">＋ Enviar arquivo</label><input id="file-input" type="file" hidden />
-        </div>
-        <p id="file-message" class="muted"></p><div id="file-list" class="file-list"><p class="muted">Carregando arquivos...</p></div>
-      </section>
-      <footer>NEXO WORKSPACE <span>•</span> AMBIENTE PRIVADO</footer>
-    </main>
-  </div>
-  <script type="module" src="/src/pages/dashboard/dashboard.js"></script>
+  <header class="topbar">
+    <a class="brand" href="./app.html"><span class="brand-mark small">N</span>NEXO</a>
+    <div class="topbar-actions"><span id="user-name" class="muted"></span><button id="logout" class="btn btn-quiet">Sair</button></div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">ESPAÇO PESSOAL</p>
+      <h1>Minha área</h1>
+      <p class="muted">Seus arquivos ficam disponíveis somente para sua conta.</p>
+    </section>
+    <section class="panel">
+      <h2>Enviar arquivo</h2>
+      <form id="upload-form" class="upload-row">
+        <input id="file-input" type="file" required>
+        <button class="btn btn-primary" type="submit">Enviar arquivo</button>
+      </form>
+      <p id="app-message" class="message" role="status"></p>
+    </section>
+    <section class="panel">
+      <div class="section-title"><h2>Meus arquivos</h2><button id="refresh-files" class="btn btn-quiet">Atualizar</button></div>
+      <div id="files-list" class="file-list"><p class="muted">Carregando...</p></div>
+    </section>
+  </main>
+  <script type="module" src="./src/pages/dashboard/dashboard.js"></script>
 </body>
 </html>

@@ -1,24 +1,22 @@
 import { supabase } from "../config/supabase.js";
 
-// Centraliza as operações de autenticação para evitar chamadas espalhadas pela interface.
 export const authService = {
-  async signIn(email, password) {
+  signIn(email, password) {
     return supabase.auth.signInWithPassword({ email, password });
   },
-
-  async signOut() {
+  signOut() {
     return supabase.auth.signOut();
   },
-
-  async getSession() {
+  getSession() {
     return supabase.auth.getSession();
   },
-
+  getUser() {
+    return supabase.auth.getUser();
+  },
   onAuthStateChange(callback) {
     return supabase.auth.onAuthStateChange(callback);
   },
-
-  async updatePassword(password) {
+  updatePassword(password) {
     return supabase.auth.updateUser({ password });
   }
 };

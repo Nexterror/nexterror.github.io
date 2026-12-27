@@ -1,37 +1,47 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Administração | Nexo</title><link rel="stylesheet" href="/src/styles/admin.css"/></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXO — Administração</title>
+  <link rel="stylesheet" href="./src/styles/global.css">
+</head>
 <body>
-  <div class="admin-layout">
-    <aside class="admin-sidebar">
-      <a class="logo" href="/admin.html"><span class="brand-mark">N</span><b>NEXO</b></a>
-      <span class="side-label">ADMINISTRAÇÃO</span><a class="nav-item active" href="#overview">▦ Visão geral</a><a class="nav-item" href="#clients">♙ Clientes</a>
-      <div class="sidebar-bottom"><div class="avatar">A</div><div><b>Administrador</b><small>Controle da plataforma</small></div></div>
-    </aside>
-    <main class="admin-main">
-      <header class="admin-header"><div><span class="eyebrow">CENTRAL DE CONTROLE</span><h1>Painel administrativo</h1><p class="muted">Gerencie clientes, acessos e renovações.</p></div><button id="admin-logout" class="btn btn-quiet">Sair ↗</button></header>
-      <section class="admin-stats" id="overview">
-        <article class="stat-card"><small>Total de clientes</small><strong id="total-clients">—</strong></article>
-        <article class="stat-card"><small>Clientes ativos</small><strong id="active-clients">—</strong></article>
-        <article class="stat-card"><small>Bloqueados / vencidos</small><strong id="blocked-clients">—</strong></article>
-      </section>
-      <section class="content-card create-card">
-        <div><span class="eyebrow">NOVO ACESSO</span><h2>Cadastrar cliente</h2><p class="muted">A conta será criada com 30 dias de acesso e uma pasta individual.</p></div>
-        <form id="create-form" class="create-form">
-          <input name="fullName" placeholder="Nome completo" required/>
-          <input name="email" type="email" placeholder="E-mail do cliente" required/>
-          <input name="password" type="password" minlength="8" placeholder="Senha inicial (mín. 8 caracteres)" required/>
-          <button class="btn btn-primary" type="submit">＋ Criar cliente</button>
-        </form>
-        <p id="create-message" class="form-message"></p>
-      </section>
-      <section class="content-card" id="clients">
-        <div class="section-heading"><div><span class="eyebrow">CARTEIRA DE CLIENTES</span><h2>Clientes cadastrados</h2></div><button id="refresh" class="btn btn-quiet">↻ Atualizar</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Status</th><th>Vencimento</th><th>Ações</th></tr></thead><tbody id="clients-body"><tr><td colspan="4">Carregando...</td></tr></tbody></table></div>
-      </section>
-      <footer>NEXO WORKSPACE <span>•</span> ADMINISTRAÇÃO</footer>
-    </main>
-  </div>
-  <script type="module" src="/src/pages/admin/admin.js"></script>
+  <header class="topbar">
+    <a class="brand" href="./admin.html"><span class="brand-mark small">N</span>NEXO <span class="admin-tag">ADMIN</span></a>
+    <div class="topbar-actions"><span class="muted">Painel administrativo</span><button id="admin-logout" class="btn btn-quiet">Sair</button></div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">CONTROLE DA PLATAFORMA</p>
+      <h1>Clientes</h1>
+      <p class="muted">Cadastre contas, acompanhe acessos e gerencie renovações.</p>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total de clientes</span><strong id="total-clients">—</strong></article>
+      <article class="stat-card"><span>Ativos</span><strong id="active-clients">—</strong></article>
+      <article class="stat-card"><span>Bloqueados / vencidos</span><strong id="blocked-clients">—</strong></article>
+    </section>
+    <section class="panel">
+      <h2>Criar conta de cliente</h2>
+      <form id="create-form" class="create-grid">
+        <label>Nome completo<input name="fullName" required maxlength="120"></label>
+        <label>E-mail<input name="email" type="email" required></label>
+        <label>Senha inicial<input name="password" type="password" minlength="8" required></label>
+        <button class="btn btn-primary" type="submit">Criar cliente</button>
+      </form>
+      <p id="create-message" class="message" role="status"></p>
+    </section>
+    <section class="panel">
+      <div class="section-title"><h2>Contas cadastradas</h2><button id="refresh" class="btn btn-quiet">Atualizar lista</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cliente</th><th>Status</th><th>Vencimento</th><th>Ações</th></tr></thead>
+          <tbody id="clients-body"><tr><td colspan="4">Carregando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/pages/admin/admin.js"></script>
 </body>
 </html>

@@ -1,37 +1,26 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
-  <title>Acesso | Nexo</title>
-  <link rel="stylesheet" href="/src/styles/global.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>NEXO — Entrar</title>
+  <link rel="stylesheet" href="./src/styles/global.css">
 </head>
 <body class="auth-page">
-  <main class="auth-shell">
-    <section class="auth-brand">
-      <div class="brand-mark">N</div>
-      <span class="eyebrow">PLATAFORMA DE CLIENTES</span>
-      <h1>Seu trabalho.<br><span>Seu espaço.</span></h1>
-      <p>Um ambiente exclusivo, seguro e organizado para cada cliente.</p>
-      <div class="brand-foot">NEXO <span>•</span> WORKSPACE</div>
-    </section>
-    <section class="auth-card">
-      <div class="mobile-brand"><div class="brand-mark">N</div><b>NEXO</b></div>
-      <span class="eyebrow">BEM-VINDO DE VOLTA</span>
-      <h2>Acesse sua conta</h2>
-      <p class="muted">Entre com as credenciais fornecidas pelo administrador.</p>
-      <form id="login-form" class="form-stack">
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required />
-        <label for="password">Senha</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required />
-        <button class="btn btn-primary btn-full" type="submit">Entrar na plataforma <span>→</span></button>
-        <p id="login-message" class="form-message" role="status"></p>
-      </form>
-      <div class="auth-note"><span class="status-dot"></span> Acesso protegido por autenticação segura</div>
-    </section>
+  <main class="auth-card">
+    <div class="brand-mark">N</div>
+    <p class="eyebrow">PLATAFORMA</p>
+    <h1>NEXO</h1>
+    <p class="muted">Entre na sua área de trabalho.</p>
+    <form id="login-form" class="form-stack">
+      <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" type="submit">Entrar na plataforma <span>→</span></button>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+    </form>
+    <p class="tiny muted">Acesso destinado a usuários cadastrados.</p>
   </main>
-  <script type="module" src="/src/pages/login/login.js"></script>
+  <script type="module" src="./src/pages/login/login.js"></script>
 </body>
 </html>

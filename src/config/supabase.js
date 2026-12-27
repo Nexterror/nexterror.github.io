@@ -1,15 +1,18 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// As credenciais públicas do Supabase são carregadas pelas variáveis VITE_.
-// Nunca coloque a chave service_role neste arquivo ou em qualquer código do navegador.
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// Preencha com os dados do seu projeto em Supabase > Project Settings > API.
+// Use somente a chave publishable/anon no frontend. NUNCA coloque service_role aqui.
+const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
+const SUPABASE_ANON_KEY = "SUA_CHAVE_ANON_PUBLICA";
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn("Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no arquivo .env.local.");
+if (SUPABASE_URL.includes("SEU-PROJETO") || SUPABASE_ANON_KEY.includes("SUA_CHAVE")) {
+  console.warn("Configure SUPABASE_URL e SUPABASE_ANON_KEY em src/config/supabase.js.");
 }
 
-export const supabase = createClient(
-  supabaseUrl || "https://configurar.supabase.co",
-  supabaseAnonKey || "chave-publica-nao-configurada"
-);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
